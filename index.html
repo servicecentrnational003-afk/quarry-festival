@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUARRY — three nights in a limestone quarry, Gotland 2027</title>
+<meta name="description" content="QUARRY is a concept festival: three nights of electronic music in a limestone quarry on Gotland. The site is played, not scrolled.">
+<meta name="shot-bg" content="#d6d5cf">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,200..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#d6d5cf;--chalk:#ecebe6;--ink:#151513;--oxide:#c2361b;--moss:#3d4a3a;--mute:rgba(21,21,19,.72);--line:rgba(21,21,19,.16);--pad:clamp(18px,4vw,56px);--ease-out:cubic-bezier(.23,1,.32,1);--kick:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad)}
+.top .mark{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 70;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.top nav{display:flex;gap:22px;font-size:15px;align-items:center}
+.top nav a{text-decoration:none}
+.top .tix{padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--chalk);font-weight:500}
+
+/* hero: the logo is the equaliser */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:86px var(--pad) 28px;overflow:hidden}
+.flash{position:absolute;inset:0;background:var(--oxide);opacity:calc(var(--kick) * .12);pointer-events:none}
+.word{position:relative;align-self:center;min-width:0;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:.4vw;height:min(46vh,30vw);white-space:nowrap}
+.word span{display:block;flex:none;font-family:Anybody,sans-serif;font-size:calc(var(--fit,1) * min(36vh,24vw));line-height:.8;font-weight:800;font-variation-settings:"wdth" var(--w,100),"wght" var(--g,800);letter-spacing:-.02em;transform:translateY(calc(var(--lift,0) * -1px));will-change:font-variation-settings,transform}
+.word span{--fc:var(--ink);color:transparent;-webkit-text-stroke:max(1.5px,.012em) var(--fc);
+  /* the letter is an equaliser channel: a peak-hold line, the cover above the level, LED segments below */
+  background-image:linear-gradient(to top,transparent calc(var(--pk,0%) - .035em),var(--oxide) calc(var(--pk,0%) - .035em),var(--oxide) var(--pk,0%),transparent var(--pk,0%)),
+    linear-gradient(to top,transparent var(--lv,0%),var(--stone) var(--lv,0%)),
+    repeating-linear-gradient(to top,var(--fc) 0 .052em,transparent .052em .075em);
+  -webkit-background-clip:text;background-clip:text}
+.word span:nth-child(3){--fc:var(--oxide)}
+.word span:nth-child(3){background-image:linear-gradient(to top,transparent calc(var(--pk,0%) - .035em),var(--ink) calc(var(--pk,0%) - .035em),var(--ink) var(--pk,0%),transparent var(--pk,0%)),linear-gradient(to top,transparent var(--lv,0%),var(--stone) var(--lv,0%)),repeating-linear-gradient(to top,var(--fc) 0 .052em,transparent .052em .075em)}
+.meta{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);gap:28px;align-items:end}
+.meta h1{font-size:clamp(20px,1.8vw,26px);line-height:1.3;font-weight:500;max-width:28ch}
+.meta .when{font-family:Anybody,sans-serif;font-variation-settings:"wdth" 60;font-weight:700;font-size:clamp(28px,3.2vw,48px);line-height:1;text-align:right}
+.meta .when small{display:block;margin-top:8px;font-family:"Hanken Grotesk",sans-serif;font-size:15px;font-weight:500;color:var(--mute)}
+.deck{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .16s var(--ease-out),background-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--ink);color:var(--chalk)}
+.btn.ghost{border:1.5px solid var(--ink)}
+.btn .ic{width:14px;height:14px;display:inline-block;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.btn[aria-pressed="true"] .ic{clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)}
+@media (hover:hover) and (pointer:fine){.btn.main:hover{background:var(--oxide)}.btn.ghost:hover{background:rgba(21,21,19,.06)}}
+.status{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.5em}
+
+/* intro hook */
+.intro{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0px),#000 calc(var(--r,0px) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0px),#000 calc(var(--r,0px) + 1px))}
+.intro .rec{width:min(56vmin,420px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#1b1b19 0 2px,#262624 2px 3px);display:grid;place-items:center;box-shadow:0 30px 80px -30px #000}
+.intro .rec b{width:36%;aspect-ratio:1;border-radius:50%;background:var(--oxide);display:grid;place-items:center;font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 64;font-size:min(4vmin,30px);color:var(--chalk);letter-spacing:.04em}
+.intro p{position:absolute;bottom:12vh;color:rgba(236,235,230,.8);font-size:15px}
+html.no-intro .intro{display:none}
+/* sticker that spins with the music */
+.sticker{position:absolute;right:var(--pad);top:96px;width:clamp(96px,9vw,132px);aspect-ratio:1;border-radius:50%;background:var(--oxide);color:var(--chalk);display:grid;place-items:center;transform:rotate(var(--spin,0deg)) scale(calc(1 + var(--kick) * .06))}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%}
+.sticker b{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 60;font-size:clamp(20px,2vw,28px);line-height:.9;text-align:center}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* lineup: vinyl */
+.lineup{position:relative;padding:clamp(80px,10vw,140px) var(--pad);background:var(--ink);color:var(--chalk)}
+.lineup .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.lineup h2,.nights h2,.tickets h2{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(54px,8vw,128px);line-height:.85;letter-spacing:-.01em}
+.lineup .head p{max-width:40ch;color:rgba(236,235,230,.74)}
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:start}
+.player{position:sticky;top:90px}
+.tt{position:relative;aspect-ratio:1.18;border-radius:18px;background:linear-gradient(160deg,#2c2c29,#1d1d1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.8)}
+.platter{position:absolute;left:6%;top:8%;width:68%;aspect-ratio:1;border-radius:50%;background:#0d0d0c;box-shadow:0 0 0 calc(4px + var(--kick) * 10px) rgba(194,54,27,calc(var(--kick) * .5))}
+.disc{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#141413 0 2px,#1c1c1a 2px 3px);transform:rotate(var(--rot,0deg));transition:opacity .3s ease}
+.disc .label{position:absolute;inset:33%;border-radius:50%;overflow:hidden;background:var(--oxide)}
+.disc .label canvas{width:100%;height:100%;display:block}
+.disc .label::after{content:"";position:absolute;left:50%;top:50%;width:7%;height:7%;translate:-50% -50%;border-radius:50%;background:#0d0d0c}
+.disc.off{opacity:0}
+.arm{position:absolute;right:9%;top:9%;width:7%;height:70%;transform-origin:50% 7%;transform:rotate(var(--arm,0deg));transition:transform .9s var(--ease-out)}
+.arm::before{content:"";position:absolute;left:50%;top:0;width:28px;height:28px;translate:-50% -30%;border-radius:50%;background:#3a3a37;box-shadow:inset 0 0 0 6px #2a2a28}
+.arm::after{content:"";position:absolute;left:50%;top:4%;width:5px;height:92%;translate:-50% 0;border-radius:3px;background:linear-gradient(#bdbcb6,#8e8d88)}
+.arm i{position:absolute;left:50%;bottom:0;width:16px;height:30px;translate:-50% 0;border-radius:3px;background:#d8d6cf}
+.np{margin-top:18px;display:grid;gap:4px}
+.np b{font-family:Anybody,sans-serif;font-variation-settings:"wdth" 70;font-weight:700;font-size:30px;line-height:1.05}
+.np span{color:rgba(236,235,230,.72);font-size:15px}
+.meter{display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:14px}
+.meter i{flex:1;background:var(--oxide);height:calc(4% + var(--v,0) * 96%);border-radius:2px;opacity:.9}
+.sleeves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.sl{position:relative;text-align:left;color:var(--chalk)}
+.sl .cov{position:relative;aspect-ratio:1;overflow:visible}
+.sl .vin{position:absolute;inset:2%;border-radius:50%;background:repeating-radial-gradient(circle,#141413 0 2px,#1f1f1d 2px 3px);transition:transform .45s var(--ease-out)}
+.sl .vin::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--c,#c2361b)}
+.sl canvas{position:relative;display:block;width:100%;height:100%;border-radius:3px;box-shadow:0 18px 36px -20px rgba(0,0,0,.9);transform:translateY(calc(var(--kick) * -3px * var(--on,0)))}
+.sl .nm{display:block;margin-top:12px;font-family:Anybody,sans-serif;font-variation-settings:"wdth" 74;font-weight:700;font-size:20px;line-height:1.1}
+.sl .fr{display:block;font-size:14px;color:rgba(236,235,230,.66);margin-top:2px}
+@media (hover:hover) and (pointer:fine){.sl:hover .vin{transform:translateX(26%)}}
+.sl[aria-pressed="true"] .vin{transform:translateX(26%)}
+.sl[aria-pressed="true"] .nm{color:#ef7a5d}
+
+/* vinyl only */
+.vo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);background:var(--ink);color:var(--chalk)}
+.vo .ph{position:relative;min-height:80vh;overflow:hidden}
+.vo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.04 + var(--kick) * .02))}
+.vo .tx{padding:clamp(60px,8vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.vo h2{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 58;font-size:clamp(70px,11vw,180px);line-height:.82;color:#e2563a}
+.vo p{max-width:42ch;color:rgba(236,235,230,.82);font-size:19px}
+.vo .st{display:flex;gap:clamp(20px,3vw,44px);margin-top:10px}
+.vo .st b{display:block;font-family:Anybody,sans-serif;font-variation-settings:"wdth" 60;font-weight:800;font-size:52px;line-height:1}
+.vo .st span{font-size:14px;color:rgba(236,235,230,.66)}
+.sunrise{position:relative;height:88vh;min-height:520px;overflow:hidden;color:#fff}
+.sunrise img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sunrise::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,21,19,0) 35%,rgba(21,21,19,.82))}
+.sunrise div{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(28px,5vh,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sunrise b{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 60;font-size:clamp(60px,9vw,150px);line-height:.85}
+.sunrise p{max-width:36ch;font-size:18px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+
+/* nights */
+.nights{padding:clamp(80px,10vw,140px) var(--pad)}
+.nights .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:48px}
+.night{border-top:2px solid var(--ink);padding-top:16px}
+.night h3{font-family:Anybody,sans-serif;font-variation-settings:"wdth" 66;font-weight:800;font-size:40px;line-height:1}
+.night .d{font-size:15px;color:var(--mute);margin-top:4px}
+.night ol{list-style:none;margin-top:20px;display:grid}
+.night li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.night li b{font-weight:600}
+.night li span{color:var(--mute);font-size:15px}
+.night li button{text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:rgba(21,21,19,.3);text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){.night li button:hover{color:var(--oxide)}}
+
+/* place */
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:0 var(--pad) clamp(80px,10vw,140px);align-items:center}
+.place .ph{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#b9b6ad}
+.place .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.place h2{font-family:Anybody,sans-serif;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(40px,5vw,76px);line-height:.9}
+.place p{margin-top:18px;color:var(--mute);max-width:46ch}
+.facts{margin-top:26px;display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:start}
+.facts b{display:block;font-family:Anybody,sans-serif;font-variation-settings:"wdth" 60;font-weight:800;font-size:40px;line-height:1}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* tickets */
+.tickets{padding:clamp(80px,10vw,140px) var(--pad);background:var(--oxide);color:var(--chalk)}
+.tickets .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:48px}
+.tk{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:14px;background:rgba(21,21,19,.16);border:1.5px solid rgba(236,235,230,.35)}
+.tk.feat{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.tk h3{font-size:20px;font-weight:600}
+.tk .pr{font-family:Anybody,sans-serif;font-variation-settings:"wdth" 60;font-weight:800;font-size:64px;line-height:.9}
+.tk p{font-size:15.5px;opacity:.86;flex:1}
+.tk button{height:48px;border-radius:999px;background:var(--ink);color:var(--chalk);font-weight:600;transition:transform .16s var(--ease-out)}
+.tk button:active{transform:scale(.97)}
+.tk.feat button{background:var(--oxide)}
+footer{padding:40px var(--pad);background:var(--ink);color:rgba(236,235,230,.7);font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{max-width:60ch}
+.toast{position:fixed;left:50%;bottom:22px;z-index:30;translate:-50% 0;max-width:min(92vw,520px);padding:13px 18px;border-radius:12px;background:var(--ink);color:var(--chalk);font-size:15px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s var(--ease-out),visibility .25s}
+.toast.on{opacity:1;visibility:visible;transform:none}
+
+@media (max-width:900px){
+  .top nav a:not(.tix){display:none}
+  .word{height:34vh}
+  .word span{font-size:calc(var(--fit,1) * min(30vh,23vw))}
+  .meta{grid-template-columns:1fr;gap:18px}
+  .meta .when{text-align:left}
+  .shelf{grid-template-columns:1fr}
+  .player{position:sticky;top:64px;z-index:3;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--ink);padding:10px 0}
+  .tt{aspect-ratio:1}
+  .platter{left:5%;top:5%;width:90%}
+  .arm{display:none}
+  .np{margin-top:0}
+  .np b{font-size:22px}
+  .meter{height:24px;margin-top:6px}
+  .sleeves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nights .grid,.tickets .row,.place,.vo{grid-template-columns:1fr}
+  .vo .ph{min-height:60vh}
+}
+@media (prefers-reduced-motion:reduce){.sl .vin,.arm{transition:none}.word span{transform:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="rec" id="rec"><b>QUARRY</b></div><p>Gotland, 13 to 15 August 2027</p></div>
+<header class="top"><a class="mark" href="#">QUARRY</a><nav><a href="#lineup">Line-up</a><a href="#nights">Nights</a><a href="#place">The quarry</a><a class="tix" href="#tickets">Tickets</a></nav></header>
+
+<section class="hero" data-shot="hero">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="sticker" id="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Hanken Grotesk" font-size="8.6" font-weight="600" letter-spacing="2.2" fill="#ecebe6"><textPath href="#cp" textLength="236" lengthAdjust="spacing">THREE NIGHTS IN THE STONE · GOTLAND · </textPath></text></svg><b>13–15<br>AUG</b></div>
+  <div class="word" id="word" aria-hidden="true"><span>Q</span><span>U</span><span>A</span><span>R</span><span>R</span><span>Y</span></div>
+  <div class="meta">
+    <div>
+      <h1>Three nights of electronic music at the bottom of a limestone quarry on Gotland.</h1>
+      <div class="deck" style="margin-top:20px">
+        <button class="btn main" id="play" aria-pressed="false"><span class="ic"></span><span id="playt">Play the set</span></button>
+        <label class="btn ghost" id="filebtn" tabindex="0">Play your own track<input type="file" id="file" accept="audio/*" hidden></label>
+        <button class="btn ghost" id="mic" aria-pressed="false">Listen to the room</button>
+      </div>
+      <p class="status" id="status" role="status">The letters are an equaliser. Press play, pick a song from your device, or let the page listen to the room.</p>
+    </div>
+    <div></div>
+    <div class="when num">13–15 Aug 2027<small>Kalkbrottet, Gotland, Sweden</small></div>
+  </div>
+</section>
+
+<section class="vo" aria-label="Vinyl only">
+  <div class="ph"><img src="img/dj.jpg" alt="A DJ's hands placing a record on a turntable under red stage light" loading="lazy"></div>
+  <div class="tx"><h2>Vinyl only</h2><p>Every set at QUARRY is played from records. No laptops and no USB sticks on stage, so every artist brings a crate and the crackle stays in.</p>
+  <div class="st"><div><b class="num">12</b><span>Artists</span></div><div><b class="num">3</b><span>Nights</span></div><div><b class="num">0</b><span>Laptops</span></div></div></div>
+</section>
+
+<section class="lineup" id="lineup" aria-label="Line-up">
+  <div class="head"><h2>Line-up</h2><p>Twelve acts across three nights. Pick a record from the shelf and it goes on the deck, each with its own tempo and key.</p></div>
+  <div class="shelf">
+    <div class="player" data-shot="detail">
+      <div class="tt"><div class="platter"><div class="disc off" id="disc"><div class="label"><canvas id="lab" width="200" height="200"></canvas></div></div></div><div class="arm" id="arm"><i></i></div></div>
+      <div class="np"><span id="npd">Nothing on the deck</span><b id="npn">Pick a record</b><span id="npx"></span><div class="meter" id="meter" aria-hidden="true"></div></div>
+    </div>
+    <div class="sleeves" id="sleeves"></div>
+  </div>
+</section>
+
+<section class="nights" id="nights" data-shot="section">
+  <h2>Three nights</h2>
+  <div class="grid" id="ngrid"></div>
+</section>
+
+<section class="place" id="place">
+  <div class="ph"><img src="img/quarry.jpg" alt="A pale limestone quarry at dusk with a small stage and lights at the bottom" loading="lazy"></div>
+  <div><h2>Forty metres down</h2><p>The quarry closed in 1968. Its walls hold the bass in and keep the wind out, and the stone stays warm long after sunset. The ferry from Nynäshamn takes three hours; buses run from Visby harbour every twenty minutes.</p>
+  <div class="facts"><div><b class="num">40 m</b><span>Wall height</span></div><div><b class="num">4,000</b><span>People a night</span></div><div><b class="num">02:30</b><span>Sunrise set</span></div></div></div>
+</section>
+
+<section class="sunrise" aria-label="Sunrise set">
+  <img src="img/sunrise.jpg" alt="People on the rim of the quarry with their arms raised as the sun rises over the sea" loading="lazy">
+  <div><b class="num">02:30</b><p>The last record goes on as the sun comes up over the Baltic. Everyone climbs to the rim for it.</p></div>
+</section>
+
+<section class="tickets" id="tickets">
+  <h2>Tickets</h2>
+  <div class="row">
+    <div class="tk"><h3>One night</h3><div class="pr num">€65</div><p>Friday, Saturday or Sunday. Entry from 18:00, music until sunrise.</p><button data-t="One night">Choose a night</button></div>
+    <div class="tk feat"><h3>Weekend</h3><div class="pr num">€160</div><p>All three nights and the Sunday morning set on the quarry rim.</p><button data-t="Weekend">Buy weekend pass</button></div>
+    <div class="tk"><h3>Weekend and camp</h3><div class="pr num">€210</div><p>Weekend pass plus a pitch in the pine wood, ten minutes' walk from the gate.</p><button data-t="Weekend and camp">Buy with camping</button></div>
+  </div>
+</section>
+
+<footer><span>QUARRY 2027</span><p>QUARRY is a concept project and a fictional festival. All artists are invented. The music on this page is generated live in your browser.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const driven = navigator.webdriver;
+const cap = () => root.classList.contains('is-capture');
+
+// ---------- artists: each one is a preset for the generator ----------
+const ART = [
+  { n: 'Saltmarsh', f: 'Tallinn', night: 0, t: '20:00', bpm: 118, root: 45, kick: 'four', bass: [0, null, 0, 7, null, 0, 10, null], chord: [0, 3, 7, 10], hue: '#c2361b', art: 'rings' },
+  { n: 'Orvar Lind', f: 'Visby', night: 0, t: '21:30', bpm: 122, root: 43, kick: 'four', bass: [0, 0, null, 12, 0, null, 7, 5], chord: [0, 3, 7, 12], hue: '#3d4a3a', art: 'stripes' },
+  { n: 'Neon Fjord', f: 'Bergen', night: 0, t: '23:00', bpm: 124, root: 41, kick: 'four', bass: [0, null, 12, null, 0, 10, null, 7], chord: [0, 4, 7, 11], hue: '#2b5bb0', art: 'grid' },
+  { n: 'Kalk', f: 'Gotland', night: 0, t: '01:00', bpm: 128, root: 40, kick: 'four', bass: [0, 0, 0, null, 3, null, 0, null], chord: [0, 3, 7, 10], hue: '#151513', art: 'wave' },
+  { n: 'Mira Volta', f: 'Lisbon', night: 1, t: '20:00', bpm: 120, root: 47, kick: 'broken', bass: [0, null, 5, null, 7, null, 3, null], chord: [0, 3, 7, 10], hue: '#b8673f', art: 'sun' },
+  { n: 'Dune Office', f: 'Tashkent', night: 1, t: '21:30', bpm: 124, root: 42, kick: 'four', bass: [0, 7, null, 0, 10, null, 0, 12], chord: [0, 3, 7, 10], hue: '#6a1fff', art: 'rings' },
+  { n: 'Halde', f: 'Berlin', night: 1, t: '23:00', bpm: 130, root: 38, kick: 'four', bass: [0, null, 0, null, 0, null, 1, null], chord: [0, 1, 7, 10], hue: '#151513', art: 'grid' },
+  { n: 'Ffion Rae', f: 'Cardiff', night: 1, t: '01:00', bpm: 126, root: 44, kick: 'four', bass: [0, 12, 0, 10, 0, 7, 0, 5], chord: [0, 4, 7, 9], hue: '#c2361b', art: 'stripes' },
+  { n: 'Low Tide Choir', f: 'Reykjavík', night: 2, t: '20:00', bpm: 112, root: 46, kick: 'broken', bass: [0, null, null, 7, null, null, 5, null], chord: [0, 3, 7, 14], hue: '#2b5bb0', art: 'wave' },
+  { n: 'Basalt', f: 'Oslo', night: 2, t: '21:30', bpm: 125, root: 41, kick: 'four', bass: [0, null, 0, 3, null, 0, 7, null], chord: [0, 3, 7, 10], hue: '#3d4a3a', art: 'sun' },
+  { n: 'Yuki Arai', f: 'Osaka', night: 2, t: '23:00', bpm: 128, root: 43, kick: 'four', bass: [0, 0, 12, 0, 0, 10, 0, 7], chord: [0, 4, 7, 11], hue: '#d9a400', art: 'grid' },
+  { n: 'Quarry All Stars', f: 'Sunrise set', night: 2, t: '02:30', bpm: 122, root: 45, kick: 'four', bass: [0, null, 7, null, 12, null, 7, null], chord: [0, 4, 7, 12], hue: '#c2361b', art: 'rings' },
+];
+const NIGHTS = [['Friday', '13 August'], ['Saturday', '14 August'], ['Sunday', '15 August']];
+
+// ---------- sleeve art, drawn once per artist ----------
+function sleeve(cv, a, i) {
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+  c.fillStyle = a.hue; c.fillRect(0, 0, W, H);
+  const fg = a.hue === '#151513' ? '#ecebe6' : (a.hue === '#d9a400' ? '#151513' : '#ecebe6');
+  c.strokeStyle = fg; c.fillStyle = fg;
+  if (a.art === 'rings') { c.lineWidth = W * .018; for (let r = W * .08; r < W * .75; r += W * .055) { c.beginPath(); c.arc(W * (.3 + (i % 3) * .2), H * .62, r, 0, Math.PI * 2); c.stroke(); } }
+  if (a.art === 'stripes') { for (let k = 0; k < 14; k++) { const h = H * (.012 + k * .004); c.fillRect(0, H * (.18 + k * .056), W, h); } }
+  if (a.art === 'grid') { for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) { const r = W * .03 * (1 + Math.sin(x * .9 + y * .7 + i)) * .6 + W * .006; c.beginPath(); c.arc(W * (.1 + x * .1), H * (.1 + y * .1), r, 0, Math.PI * 2); c.fill(); } }
+  if (a.art === 'wave') { c.lineWidth = W * .012; for (let k = 0; k < 12; k++) { c.beginPath(); for (let x = 0; x <= W; x += 4) { const y = H * (.25 + k * .05) + Math.sin(x / W * Math.PI * (2 + i % 3) + k * .5) * H * .04; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }
+  if (a.art === 'sun') { c.beginPath(); c.arc(W * .5, H * .62, W * .28, Math.PI, 0); c.fill(); for (let k = 0; k < 5; k++) c.fillRect(0, H * (.66 + k * .06), W, H * .022); }
+  c.fillStyle = a.hue; c.fillRect(0, 0, W, H * .3);
+  c.fillStyle = fg; c.font = `800 ${W * .1}px Anybody, sans-serif`; c.textBaseline = 'top';
+  c.fillText(a.n.toUpperCase(), W * .07, H * .07, W * .86);
+  c.font = `500 ${W * .052}px "Hanken Grotesk", sans-serif`; c.fillText(`${NIGHTS[a.night][0]} ${a.t}`, W * .07, H * .2);
+}
+
+const sleeves = $('sleeves');
+sleeves.innerHTML = ART.map((a, i) => `<button class="sl" data-i="${i}" aria-pressed="false" aria-label="Play ${a.n}, ${a.f}, ${NIGHTS[a.night][0]} ${a.t}" style="--c:${a.hue}"><div class="cov"><div class="vin"></div><canvas width="360" height="360"></canvas></div><span class="nm">${a.n}</span><span class="fr">${a.f}, ${NIGHTS[a.night][0]} ${a.t}</span></button>`).join('');
+const SL = [...sleeves.querySelectorAll('.sl')];
+const drawAll = () => SL.forEach((b, i) => sleeve(b.querySelector('canvas'), ART[i], i));
+drawAll(); document.fonts.ready.then(drawAll);
+
+$('ngrid').innerHTML = NIGHTS.map(([d, dt], k) => `<div class="night"><h3>${d}</h3><div class="d">${dt}, gates 18:00</div><ol>${ART.filter(a => a.night === k).map(a => `<li><b class="num">${a.t}</b><div><button data-i="${ART.indexOf(a)}">${a.n}</button><br><span>${a.f}</span></div></li>`).join('')}</ol></div>`).join('');
+
+// ---------- the generator ----------
+let ac, master, an, comp, timer, cur = -1, next = 0, step = 0, playing = false, micOn = false, micSrc, micStream, fileOn = false, fileEl, fileSrc, peak = .2;
+const kicks = [];
+function ensure() {
+  if (ac) return;
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+  master = ac.createGain(); master.gain.value = .8;
+  an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = .72;
+  master.connect(comp); comp.connect(an); an.connect(ac.destination);
+}
+let noiseBuf;
+function noise() { if (noiseBuf) return noiseBuf; noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return noiseBuf; }
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function kick(t) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+  g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(.001, t + .42);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .45); kicks.push(t);
+}
+function hat(t, open) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noise(); f.type = 'highpass'; f.frequency.value = 7500;
+  g.gain.setValueAtTime(open ? .16 : .1, t); g.gain.exponentialRampToValueAtTime(.001, t + (open ? .22 : .05));
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + .25);
+}
+function clap(t) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noise(); f.type = 'bandpass'; f.frequency.value = 1600; f.Q.value = .8;
+  g.gain.setValueAtTime(0, t); [0, .012, .024].forEach(d => { g.gain.setValueAtTime(.42, t + d); g.gain.exponentialRampToValueAtTime(.05, t + d + .01); });
+  g.gain.exponentialRampToValueAtTime(.001, t + .2);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + .22);
+}
+function bass(t, m, len) {
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+  o.type = 'sawtooth'; o.frequency.value = hz(m);
+  f.type = 'lowpass'; f.Q.value = 7; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(140, t + len);
+  g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + len + .02);
+}
+function stab(t, notes) {
+  const f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'lowpass'; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(500, t + .25);
+  g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+  f.connect(g); g.connect(master);
+  notes.forEach(m => [-6, 6].forEach(dt => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = dt; o.connect(f); o.start(t); o.stop(t + .32); }));
+}
+function tick() {
+  const a = ART[cur]; if (!a) return;
+  const sp = 60 / a.bpm / 4;
+  while (next < ac.currentTime + .12) {
+    const s = step % 16, bar = Math.floor(step / 16) % 4;
+    if (a.kick === 'four' ? s % 4 === 0 : [0, 6, 10].includes(s)) kick(next);
+    if (s % 4 === 2) hat(next, true); else if (s % 2 === 1) hat(next, false);
+    if (s === 4 || s === 12) clap(next);
+    const b = a.bass[s % 8]; if (b !== null && s % 2 === 0) bass(next, a.root + b - 12, sp * 1.8);
+    if ((s === 3 || s === 11) && bar % 2 === 0 || s === 14 && bar === 3) stab(next, a.chord.map(c => a.root + 12 + c));
+    next += sp; step++;
+  }
+}
+function start(i) {
+  ensure(); if (ac.state === 'suspended') ac.resume();
+  if (micOn) stopMic();
+  if (fileOn) stopFile();
+  if (cur !== i) { const was = cur; cur = i; if (playing) { /* change on the next bar */ const a = ART[i], sp = 60 / a.bpm / 4; step = 0; next = Math.max(ac.currentTime + .05, next); } }
+  if (!playing) { playing = true; step = 0; next = ac.currentTime + .08; timer = setInterval(tick, 25); }
+  ui();
+}
+function stop() { playing = false; clearInterval(timer); ui(); }
+async function startMic() {
+  ensure(); if (ac.state === 'suspended') ac.resume();
+  if (fileOn) stopFile();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say('This browser does not give the page a microphone. Use Play your own track instead.'); return; }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    if (playing) stop();
+    micSrc = ac.createMediaStreamSource(micStream); micSrc.connect(an); an.disconnect(); micOn = true;
+    say('Listening to your room. Play something loud and the letters will follow it.');
+  } catch (e) {
+    const framed = window.top !== window.self;
+    say(framed ? 'This preview window blocks the microphone. Use Play your own track, or open the site on its own page.'
+      : e.name === 'NotAllowedError' ? 'Microphone access is off. Allow it from the icon in the address bar, then press Listen to the room again.'
+      : e.name === 'NotFoundError' ? 'No microphone found. Use Play your own track instead.'
+      : 'The microphone could not start. Use Play your own track instead.');
+  }
+  ui();
+}
+// a song from the device: plays through the speakers and drives the letters
+function playFile(f) {
+  if (!f) return;
+  ensure(); if (ac.state === 'suspended') ac.resume();
+  if (playing) stop(); if (micOn) stopMic();
+  if (!fileEl) { fileEl = new Audio(); fileEl.crossOrigin = 'anonymous'; fileSrc = ac.createMediaElementSource(fileEl); fileSrc.connect(an); fileEl.addEventListener('ended', stopFile); }
+  if (fileEl.src) URL.revokeObjectURL(fileEl.src);
+  fileEl.src = URL.createObjectURL(f); peak = .2;
+  fileEl.play().then(() => { fileOn = true; say(`Playing ${f.name.replace(/\.[^.]+$/, '')}. The letters follow your track.`); ui(); })
+    .catch(() => say('This file could not be played. Try an MP3, M4A or WAV.'));
+}
+function stopFile() { if (fileEl) fileEl.pause(); fileOn = false; ui(); }
+$('file').addEventListener('change', e => { playFile(e.target.files[0]); e.target.value = ''; });
+$('filebtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+function stopMic() { if (micSrc) micSrc.disconnect(); if (micStream) micStream.getTracks().forEach(t => t.stop()); an.disconnect(); an.connect(ac.destination); micOn = false; ui(); say('Microphone off.'); }
+const say = s => $('status').textContent = s;
+
+// ---------- deck UI ----------
+const disc = $('disc'), arm = $('arm'), lab = $('lab');
+function ui() {
+  const on = playing && cur >= 0;
+  $('mic').setAttribute('aria-pressed', micOn); $('mic').textContent = micOn ? 'Stop listening' : 'Listen to the room';
+  $('play').setAttribute('aria-pressed', on || fileOn); $('playt').textContent = on || fileOn ? 'Pause' : 'Play the set';
+  SL.forEach((b, k) => { b.setAttribute('aria-pressed', k === cur && on); b.style.setProperty('--on', k === cur && on ? 1 : 0); });
+  if (cur >= 0) {
+    const a = ART[cur];
+    $('npd').textContent = on ? `On the deck, ${a.bpm} BPM` : 'Paused';
+    $('npn').textContent = a.n; $('npx').textContent = `${a.f}. ${NIGHTS[a.night][0]} ${a.t}`;
+    disc.classList.remove('off'); sleeve(lab, a, cur);
+  }
+  arm.style.setProperty('--arm', on ? '24deg' : '0deg');
+}
+$('play').addEventListener('click', () => { if (fileOn) { stopFile(); say('Paused your track.'); } else if (playing) stop(); else start(cur < 0 ? 0 : cur); });
+$('mic').addEventListener('click', () => micOn ? stopMic() : startMic());
+sleeves.addEventListener('click', e => { const b = e.target.closest('.sl'); if (!b) return; const i = +b.dataset.i; if (i === cur && playing) stop(); else start(i); });
+$('ngrid').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; start(+b.dataset.i); $('lineup').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+const toast = $('toast'); let tt;
+document.querySelector('.tickets').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; toast.textContent = `${b.dataset.t} added. QUARRY is a concept festival, so nothing will be charged.`; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); });
+
+// ---------- visuals ----------
+const LET = [...$('word').children];
+const meter = $('meter'); meter.innerHTML = '<i></i>'.repeat(24); const BARS = [...meter.children];
+const sticker = $('sticker'), word = $('word'); let spin = 0, fit = 1, lowAvg = 0; const pk = new Array(6).fill(0);
+let fbuf, lv = new Array(6).fill(0), mv = new Array(24).fill(0), rot = 0, kickV = 0, last = performance.now();
+// six log-spaced bands, one per letter
+const EDGES = [30, 90, 200, 450, 1100, 3200, 12000];
+function bands() {
+  if (!an || !(playing || micOn || fileOn)) return null;
+  if (!fbuf) fbuf = new Uint8Array(an.frequencyBinCount);
+  an.getByteFrequencyData(fbuf);
+  const binHz = ac.sampleRate / 2 / fbuf.length, out = [];
+  for (let b = 0; b < 6; b++) { let s = 0, n = 0; for (let k = Math.floor(EDGES[b] / binHz); k <= Math.ceil(EDGES[b + 1] / binHz) && k < fbuf.length; k++) { s += fbuf[k]; n++; } out.push(n ? s / n / 255 : 0); }
+  // outside sound arrives at any level: scale it so the loudest band sits near the top
+  if (micOn || fileOn) { const m = Math.max(...out); peak = Math.max(m, peak * .995, .04); return out.map(v => clamp(v / peak * .95)); }
+  return out;
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  let b = bands();
+  if (!b) { const t = now / 1000; b = driven || cap() ? [.9, .55, .7, .35, .6, .3] : LET.map((_, i) => .18 + .1 * Math.sin(t * 1.3 + i * .9)); }
+  // kick envelope from the scheduled kicks, tighter than the analyser
+  if (ac && playing) { while (kicks.length && kicks[0] <= ac.currentTime) { kicks.shift(); kickV = 1; } }
+  else if (micOn || fileOn) { const d = b[0] - (lowAvg = lerp(lowAvg, b[0], .08)); if (d > .12) kickV = Math.max(kickV, clamp(d * 4)); }
+  kickV = Math.max(0, kickV - dt * 5);
+  root.style.setProperty('--kick', (reduce ? 0 : kickV).toFixed(3));
+  // letters: width and weight follow their band; the bass letter jumps
+  const norm = [1, .95, 1.05, 1.25, 1.5, 1.9];
+  LET.forEach((el, i) => {
+    const target = clamp(b[i] * norm[i]);
+    lv[i] = lerp(lv[i], target, target > lv[i] ? .55 : .12);
+    const v = reduce ? .5 : lv[i];
+    el.style.setProperty('--w', (52 + v * 98).toFixed(1));
+    el.style.setProperty('--g', (620 + v * 280).toFixed(0));
+    el.style.setProperty('--lift', reduce ? 0 : (v * 10 + (i === 0 ? kickV * 8 : 0)).toFixed(1));
+    // level fills the glyph from its baseline (about 13% of the box) to its cap (about 88%)
+    pk[i] = Math.max(v, pk[i] - dt * .45);
+    el.style.setProperty('--lv', (13 + v * 75).toFixed(1) + '%');
+    el.style.setProperty('--pk', (13 + pk[i] * 75 + 3).toFixed(1) + '%');
+  });
+  // keep the word edge to edge: letters trade width, the total stays the screen
+  const cw = word.clientWidth, sw = [...LET].reduce((a, l) => a + l.offsetWidth, 0) + (LET.length - 1) * innerWidth * .004;
+  if (sw > 0) { fit = clamp(fit * Math.pow(cw / sw, .5), .22, 1.6); word.style.setProperty('--fit', fit.toFixed(4)); }
+  if (an && (playing || micOn || fileOn) && fbuf) { for (let k = 0; k < 24; k++) { const idx = Math.floor(Math.pow(k / 24, 2) * fbuf.length * .5) + 1; mv[k] = lerp(mv[k], fbuf[idx] / 255, .4); BARS[k].style.setProperty('--v', mv[k].toFixed(3)); } }
+  if (playing && cur >= 0 && !reduce) { rot = (rot + dt * 200) % 360; disc.style.setProperty('--rot', rot.toFixed(1) + 'deg'); }
+  if (!reduce) { spin = (spin + dt * ((playing || micOn || fileOn) ? 60 : 8)) % 360; sticker.style.setProperty('--spin', spin.toFixed(1) + 'deg'); }
+}
+requestAnimationFrame(frame);
+// intro hook: a record spins up, its label opens into the page, the letters rise
+(function intro() {
+  const el = $('intro'), rec = $('rec');
+  if (reduce || driven || cap() || sessionStorage.getItem('q-intro')) { root.classList.add('no-intro'); return; }
+  sessionStorage.setItem('q-intro', '1');
+  document.body.style.overflow = 'hidden';
+  rec.animate([{ transform: 'translateY(40vh) rotate(0deg) scale(.6)', opacity: 0 }, { transform: 'translateY(0) rotate(540deg) scale(1)', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+  setTimeout(() => rec.animate([{ transform: 'rotate(540deg)' }, { transform: 'rotate(1260deg)' }], { duration: 900, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards' }), 900);
+  let t0;
+  const open = now => {
+    if (!t0) t0 = now; const k = clamp((now - t0) / 750), e = k * k * k;
+    const lab = rec.getBoundingClientRect().width * .18, R = Math.hypot(innerWidth, innerHeight) / 2 + 20;
+    el.style.setProperty('--r', `${lab + e * (R - lab)}px`); rec.style.opacity = String(1 - k);
+    if (k < 1) requestAnimationFrame(open); else { root.classList.add('no-intro'); document.body.style.overflow = ''; }
+  };
+  setTimeout(() => requestAnimationFrame(open), 1500);
+  setTimeout(() => LET.forEach((l, i) => l.animate([{ translate: '0 115%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 700, delay: i * 70, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' })), 1650);
+  el.addEventListener('click', () => { root.classList.add('no-intro'); document.body.style.overflow = ''; });
+})();
+if (cap()) { cur = 2; disc.classList.remove('off'); sleeve(lab, ART[2], 2); arm.style.setProperty('--arm', '24deg'); $('npd').textContent = 'On the deck, 124 BPM'; $('npn').textContent = ART[2].n; $('npx').textContent = 'Bergen. Friday 23:00'; SL[2].setAttribute('aria-pressed', 'true'); BARS.forEach((x, k) => x.style.setProperty('--v', (.9 - k / 30).toFixed(2))); }
+})();
+</script>
+</body>
+</html>
